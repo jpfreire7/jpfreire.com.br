@@ -165,7 +165,7 @@ body.has-cursor{cursor:none}body.has-cursor a,body.has-cursor button{cursor:none
 .hero.alpha .hero__face-in{mix-blend-mode:normal;opacity:1;-webkit-mask-image:none;mask-image:none}
 .hero.alpha .hero__face video{background:transparent}
 @media (max-width:900px){.hero__face{--fw:min(52vw,380px);right:-4vw;top:auto;bottom:4vh;margin-top:0}}
-@media (max-width:600px){.hero__face{--fw:46vw;right:-7vw;top:6vh;bottom:auto;opacity:0}.hero.face-on .hero__face-in{opacity:.72}} /* v12 16/12: item flex com min-width:auto esticava a hero até 486px no celular */
+@media (max-width:600px){.hero__face{--fw:46vw;right:-7vw;top:6vh;bottom:auto;opacity:0}.hero.face-on .hero__face-in{opacity:1}} /* v12 16/12: item flex com min-width:auto esticava a hero até 486px no celular */
 .hero h1{font-family:var(--fd);font-weight:600;font-size:clamp(2.6rem,7.2vw,5.6rem);line-height:1;letter-spacing:-.025em;max-width:16ch}
 .hero h1 .gold{color:var(--accent)}
 .word{display:inline-block;white-space:nowrap;overflow:hidden;padding:.12em .03em .16em;margin:-.12em -.03em -.16em;vertical-align:baseline}
@@ -817,7 +817,7 @@ body{overflow-x:clip}
 <body>
 <div class="cur" id="cur" aria-hidden="true"></div><div class="cur-ring" id="curRing" aria-hidden="true"></div>
 <div class="spine" aria-hidden="true"><div class="spine__fill" id="spineFill"></div></div>
-<div class="pre" id="pre" aria-hidden="true"><div class="plstage"><div class="plring" data-r="0"></div><div class="plword g" data-w="0" data-i18n="pre.o1">CULTURA</div><div class="plring" data-r="1"></div><div class="plword e" data-w="1" data-i18n="pre.o2">TECNOLOGIA</div><div class="plring" data-r="2"></div><div class="plword g" data-w="2" data-i18n="pre.o3">COMUNICAÇÃO</div><div class="plring" data-r="3"></div><div class="plword e" data-w="3" data-i18n="pre.o4">ESTRATÉGIA</div><div class="pllogo"><img src="assets/logo.svg" alt="JP" width="117" height="84" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><div class="plfb">J<span>P</span></div></div></div><div class="plrazor"></div><div class="plmeta"><span data-i18n="pre.load">CARREGANDO</span><span class="plbar"><span></span></span></div></div>
+<div class="pre" id="pre" aria-hidden="true"><div class="plstage"><div class="plring" data-r="0"></div><div class="plword g" data-w="0" data-i18n="pre.o1">CULTURA</div><div class="plring" data-r="1"></div><div class="plword e" data-w="1" data-i18n="pre.o2">TECNOLOGIA</div><div class="plring" data-r="2"></div><div class="plword g" data-w="2" data-i18n="pre.o3">COMUNICAÇÃO</div><div class="plring" data-r="3"></div><div class="plword e" data-w="3" data-i18n="pre.o4">ESTRATÉGIA</div><div class="pllogo"><img src="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='117' height='84'/%3E" alt="JP" width="117" height="84" onerror="this.onerror=null;this.src='assets/logo.svg'"><div class="plfb">J<span>P</span></div></div></div><div class="plrazor"></div><div class="plmeta"><span data-i18n="pre.load">CARREGANDO</span><span class="plbar"><span></span></span></div></div>
 
 <nav class="nav" id="nav"><div class="nav__in">
   <a href="#hero" class="logo" data-cursor aria-label="JP · voltar ao topo"><img src="assets/logo.svg" alt="JP" width="117" height="84" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="logo__fb">J<span>P</span></span></a>
@@ -832,7 +832,7 @@ body{overflow-x:clip}
 
 <header class="hero" id="hero" data-revisao="Hero (travada: espera logo)">
   <canvas id="gl" aria-hidden="true"></canvas><div class="hero__mesh"></div><div class="hero__grid" data-depth="0.5"></div>
-  <div class="hero__face" aria-hidden="true"><div class="hero__face-in" data-depth="-1.1"><video id="heroFace" muted loop playsinline autoplay preload="metadata" poster="assets/hero/jp-cabeca-poster.jpg"><source src="assets/hero/jp-cabeca-loop-alfa.webm" type='video/webm; codecs="vp9"'><source src="assets/hero/jp-cabeca-loop.mp4" type="video/mp4"></video></div></div>
+  <div class="hero__face" aria-hidden="true"><div class="hero__face-in" data-depth="-1.1"><video id="heroFace" muted loop playsinline autoplay preload="metadata" poster="assets/hero/jp-cabeca-poster.png"><source src="assets/hero/jp-cabeca-loop-alfa.webm" type='video/webm; codecs="vp9"'><source src="assets/hero/jp-cabeca-loop.mp4" type="video/mp4"></video></div></div>
   <div class="wrap hero__c">
     <span class="kicker reveal in" data-i18n-html="hero.kick">CULTURA <span class="x">×</span> TECNOLOGIA <span class="x">×</span> COMUNICAÇÃO <span class="x">×</span> ESTRATÉGIA</span>
     <h1 data-split><span class="gold">A continuação de um sonho…</span></h1>
@@ -2485,7 +2485,7 @@ if(red){v.removeAttribute('autoplay');v.pause();on();return;}
 /* 22/12 celular: mostra o poster na hora e só baixa o vídeo (2,5 MB) depois que a página carregou */
 var MOBV=matchMedia('(max-width:700px)').matches||(navigator.connection&&navigator.connection.saveData);
 if(MOBV){v.removeAttribute('autoplay');v.preload='none';on();
- function go(){v.preload='auto';v.load();v.play&&v.play().catch(function(){});}
+ function go(){v.preload='auto';v.load();var pr=v.play&&v.play();if(pr&&pr.catch)pr.catch(function(){});setTimeout(function(){if(v.paused){var once=function(){v.play&&v.play().catch(function(){});document.removeEventListener('touchstart',once);document.removeEventListener('click',once);};document.addEventListener('touchstart',once,{passive:true});document.addEventListener('click',once);}},1500);}
  if(document.readyState==='complete')setTimeout(go,2500);else window.addEventListener('load',function(){setTimeout(go,2500);});return;}
 if(v.readyState>=2)on();else v.addEventListener('loadeddata',on,{once:true});
 v.play&&v.play().catch(function(){on();});
