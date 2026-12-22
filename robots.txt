@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /hero-labs/
+Disallow: /logo-labs/
+Sitemap: https://jpfreire.com.br/sitemap.xml
