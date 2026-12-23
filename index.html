@@ -815,6 +815,11 @@ body{overflow-x:clip}
 /* 22/12: empresas com a mesma estrutura dos artistas (caixa fixa + img absoluta), o Safari sumia com os <img> de tamanho próprio */
 @media(max-width:700px){.marquee{-webkit-mask:none;mask:none}.marquee__row{transform:translateZ(0);will-change:transform}}
 .hero__facecv{width:100%;height:100%;display:block;background:url(assets/hero/jp-cabeca-poster.png) center/contain no-repeat}.hero__facecv.live{background:none}.hero.stack .hero__face video{position:absolute;width:2px;height:2px;opacity:0;pointer-events:none}
+.ck{position:fixed;left:20px;bottom:20px;z-index:150;max-width:340px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font:400 .78rem/1.5 var(--fb);color:var(--muted);box-shadow:0 20px 60px rgba(0,0,0,.55);opacity:0;transform:translateY(12px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.ck.on{opacity:1;transform:none}.ck[hidden]{display:none}
+.ck__b{display:flex;gap:8px;margin-top:10px}.ck__b button{font:600 .74rem var(--fb);border-radius:999px;padding:7px 14px;cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--text)}
+.ck__b .ck__ok{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+@media (max-width:600px){.ck{left:12px;right:12px;bottom:12px;max-width:none}}
 </style>
 <noscript><style>.pre,.cur,.cur-ring,.spine{display:none}.reveal,.char,.stag>*,.metric,.recap{opacity:1;transform:none}.recap::before{transform:none}.mask{clip-path:none}.sbg,#gl{display:none}</style></noscript>
 </head>
@@ -1028,6 +1033,7 @@ body{overflow-x:clip}
     <div class="foot__credit" data-i18n="foot.credit">Esta página foi construída por uma squad de agentes de IA que o próprio JP criou.</div>
   </div>
 </footer>
+<div class="ck" id="ck" role="dialog" aria-live="polite" hidden><p data-i18n="ck.txt">Este site mede as visitas para melhorar a experiência. Posso usar também cookies da Meta para anúncios?</p><div class="ck__b"><button class="ck__ok" id="ckOk" data-cursor data-i18n="ck.ok">Pode usar</button><button id="ckNo" data-cursor data-i18n="ck.no">Agora não</button></div></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <!-- v11 (07/10/2026): bloom da CTA O TÚNEL -->
@@ -1107,7 +1113,7 @@ var I={
  'tw2.q':'João Pedro é um talentoso profissional de marketing. Sua criatividade, dedicação e habilidades analíticas são impressionantes. Ele desenvolve estratégias eficazes, aumentando a visibilidade da marca e envolvimento do público. João Pedro é uma adição valiosa a qualquer projeto de marketing. Recomendo sem hesitação.','tw2.n':'Natália Ferreira','tw2.r':'Gerente Administrativo · mesma equipe',
  'tw3.q':'Trabalhei com João Pedro durante dois anos na mesma equipe e vi de perto o excelente profissional que ele é, tem muita dedicação no trabalho, focado nos objetivos em prol da empresa, entusiasmado para fazer mudanças que ajudava na área qual ele trabalhava. Fazíamos juntos eventos da empresa e ele tinha ótimas ideias, organizava nosso trabalho por etapas para não termos imprevistos, sempre com muita dedicação e motivando seus colegas. O João Pedro é uma ótima pessoa e profissional para se trabalhar.','tw3.n':'Luise Diniz','tw3.r':'Assistente Financeiro na Jordão Energia · mesma equipe por dois anos','tw4.q':'Tive a oportunidade de trabalhar com o João Pedro em empresas diferentes e em momentos diferentes de nossas carreiras. Entretanto, em todas as ocasiões, permaneceu o mesmo relacionamento amigável e de compreensão. Com seu entusiasmo e dedicação, buscava os melhores resultados possíveis de acordo com as ferramentas de trabalho disponíveis bem como buscava ajudar a equipe de forma que cada um pudesse explorar seu potencial individual e coletivo. Tem grande capacidade de gerar ideias, executá-las e obter êxito em prol de um objetivo.','tw4.n':'Cesar Lima Fonseca','tw4.r':'Engenheiro Eletricista · trabalhou com JP em duas empresas','tw5.q':'Durante minha interação com João Pedro, sempre demonstrou ter solido conhecimento na área de Marketing, sabendo traduzir conceitos complexos de forma fácil e objetiva, isso certamente contribui em ambiente diverso e dinâmico, aliado a isso, possui enorme força de vontade e confiabilidade sobre seus resultados, João é certamente um ótimo profissional com quem tive o prazer de aprender e dividir experiências.','tw5.n':'Matheus Gameiro','tw5.r':'Sr. Finance Operations Analyst na Kenvue · colega de turma',
  'cta.kicker':'SE VOCÊ CHEGOU ATÉ AQUI','cta.ta':'Me conta o','cta.tb':'seu problema?','cta.sub':'Já temos assunto. O resto a gente combina na conversa.','cta.p':'Me chama por e-mail →','cta.s2':'Ou no LinkedIn',
- 'foot.totop':'Voltar ao topo ↑','foot.meta':'Cultura × Tecnologia × Comunicação × Estratégia · Rio de Janeiro','foot.credit':'Esta página foi construída por uma squad de agentes de IA que o próprio JP criou.',
+ 'foot.totop':'Voltar ao topo ↑','foot.meta':'Cultura × Tecnologia × Comunicação × Estratégia · Rio de Janeiro','ck.txt':'Este site mede as visitas para melhorar a experiência. Posso usar também cookies da Meta para anúncios?','ck.ok':'Pode usar','ck.no':'Agora não','foot.credit':'Esta página foi construída por uma squad de agentes de IA que o próprio JP criou.',
  /* v10: fechos de dobra — recap.num e recap.sk PROVISÓRIOS (JP decide vendo a v10 montada) */
  'recap.work':'Projetos mudam. O jeito de construir, não.','recap.th':'Documentando alguns pensamentos','recap.vid':'Um papo além do texto','recap.num':'Por trás de cada número, tem gente.','recap.sk':'Ferramenta é meio, não fim.'
  },
@@ -1165,7 +1171,7 @@ var I={
  'tw2.q':'João Pedro is a talented marketing professional. His creativity, dedication and analytical skills are impressive. He develops effective strategies that increase brand visibility and audience engagement. João Pedro is a valuable addition to any marketing project. I recommend him without hesitation.','tw2.n':'Natália Ferreira','tw2.r':'Administrative Manager · same team',
  'tw3.q':'I worked with João Pedro for two years on the same team and saw up close the excellent professional he is: very dedicated, focused on the company’s goals, and eager to make changes that helped his area. We ran company events together and he always had great ideas, organizing our work in stages so there were no surprises, always with great dedication and motivating his colleagues. João Pedro is a great person and professional to work with.','tw3.n':'Luise Diniz','tw3.r':'Finance Assistant at Jordão Energia · same team for two years','tw4.q':'I had the opportunity to work with João Pedro at different companies and at different moments in our careers. In every case, the same friendly and understanding relationship remained. With his enthusiasm and dedication, he pursued the best possible results with the tools available, and worked to help the team so that each person could explore their individual and collective potential. He has a great ability to generate ideas, execute them and succeed toward a goal.','tw4.n':'Cesar Lima Fonseca','tw4.r':'Electrical Engineer · worked with JP at two companies','tw5.q':'In my interactions with João Pedro, he always showed solid knowledge of Marketing, translating complex concepts in a simple, objective way, which certainly contributes to a diverse and dynamic environment. On top of that, he has enormous willpower and reliability in his results. João is certainly a great professional, with whom I had the pleasure of learning and sharing experiences.','tw5.n':'Matheus Gameiro','tw5.r':'Sr. Finance Operations Analyst at Kenvue · studied together',
  'cta.kicker':'IF YOU MADE IT THIS FAR','cta.ta':'Tell me about','cta.tb':'your problem?','cta.sub':'We already have something to talk about. The rest we figure out in the conversation.','cta.p':'Email me →','cta.s2':'Or on LinkedIn',
- 'foot.totop':'Back to top ↑','foot.meta':'Culture × Technology × Communication × Strategy · Rio de Janeiro','foot.credit':'This page was built by an AI agent squad JP created himself.',
+ 'foot.totop':'Back to top ↑','foot.meta':'Culture × Technology × Communication × Strategy · Rio de Janeiro','ck.txt':'This site measures visits to improve the experience. May I also use Meta cookies for ads?','ck.ok':'Sure','ck.no':'Not now','foot.credit':'This page was built by an AI agent squad JP created himself.',
  /* v10: fechos de dobra — recap.num e recap.sk PROVISÓRIOS (JP decide vendo a v10 montada) */
  'recap.work':'Projects change. The way I build them does not.','recap.th':'Documenting a few thoughts','recap.vid':'A conversation beyond words','recap.num':'Behind every number, there are people.','recap.sk':'Tools are the means, not the end.'
  }
@@ -2506,6 +2512,31 @@ if(MOBV){v.removeAttribute('autoplay');v.preload='none';on();
  if(document.readyState==='complete')setTimeout(go,2500);else window.addEventListener('load',function(){setTimeout(go,2500);});return;}
 if(v.readyState>=2)on();else v.addEventListener('loadeddata',on,{once:true});
 v.play&&v.play().catch(function(){on();});
+})();
+</script>
+<script>
+/* Medição (23/12/2026). Preencher os IDs; vazio = ferramenta desligada.
+   GA4 e Clarity: estatística de visitas, carregam direto (aviso no banner).
+   Meta Pixel: só depois do "Pode usar" (escolha guardada em localStorage jp_ck). */
+(function(){
+var T={ga:'G-BTR0GCNEEJ',clarity:'zxq4986486',pixel:''};
+function ld(src){var s=document.createElement('script');s.async=true;s.src=src;document.head.appendChild(s);}
+if(T.ga){window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};gtag('js',new Date());gtag('config',T.ga);ld('https://www.googletagmanager.com/gtag/js?id='+T.ga);}
+if(T.clarity){(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src='https://www.clarity.ms/tag/'+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,'clarity','script',T.clarity);}
+function px(){if(!T.pixel||window.fbq)return;!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',T.pixel);fbq('track','PageView');}
+var ck=null;try{ck=localStorage.getItem('jp_ck');}catch(e){}
+if(ck==='sim')px();
+var b=document.getElementById('ck');
+if(T.pixel&&!ck&&b){(function espera(n){var pl=document.getElementById('pre');if(pl&&!pl.classList.contains('done')&&n<60)return setTimeout(function(){espera(n+1);},500);setTimeout(function(){b.hidden=false;requestAnimationFrame(function(){b.classList.add('on');});},2500);})(0);
+ function fecha(v){try{localStorage.setItem('jp_ck',v);}catch(e){}b.classList.remove('on');setTimeout(function(){b.hidden=true;},500);if(v==='sim')px();}
+ document.getElementById('ckOk').addEventListener('click',function(){fecha('sim');});
+ document.getElementById('ckNo').addEventListener('click',function(){fecha('nao');});}
+/* cliques de contato: GA4 evento "contato" (canal) + Pixel "Contact" */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href'),c=null;
+ if(/^mailto:/i.test(h))c='email';else if(/linkedin\.com/i.test(h))c='linkedin';else if(/instagram\.com/i.test(h))c='instagram';if(!c)return;
+ if(window.gtag)gtag('event','contato',{canal:c,secao:(a.closest('section,footer,nav')||{}).id||a.closest('footer')&&'rodape'||'nav'});
+ if(window.fbq)fbq('track','Contact',{content_name:c});},true);
+document.querySelectorAll('.lang button').forEach(function(x){x.addEventListener('click',function(){if(window.gtag)gtag('event','idioma',{idioma:x.getAttribute('data-lang')});});});
 })();
 </script>
 </body>
